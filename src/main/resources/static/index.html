@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍔 Lanchonete Express</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🍔</span>
+                <span class="logo-text">Lanchonete Express</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-page="cardapio">
+                    <span class="nav-icon">📋</span>
+                    <span>Cardápio</span>
+                </button>
+                <button class="nav-btn" data-page="pedidos">
+                    <span class="nav-icon">🛒</span>
+                    <span>Meu Pedido</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="nav-btn" data-page="painel">
+                    <span class="nav-icon">📊</span>
+                    <span>Painel</span>
+                </button>
+                <button class="nav-btn" data-page="admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Admin</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page: Cardápio -->
+        <section id="page-cardapio" class="page active">
+            <div class="page-header">
+                <h1>Nosso Cardápio</h1>
+                <p>Escolha seus lanches favoritos!</p>
+            </div>
+            
+            <div class="categories-tabs" id="categoriesTabs">
+                <button class="category-tab active" data-category="all">Todos</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Page: Meu Pedido -->
+        <section id="page-pedidos" class="page">
+            <div class="page-header">
+                <h1>Meu Pedido</h1>
+                <p>Revise seus itens antes de finalizar</p>
+            </div>
+            
+            <div class="order-container">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3>Resumo do Pedido</h3>
+                        <div class="summary-items" id="summaryItems"></div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="totalPrice">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="customer-form">
+                            <h4>Identificação (opcional)</h4>
+                            <input type="text" id="customerName" placeholder="Seu nome">
+                            <input type="email" id="customerEmail" placeholder="Seu e-mail">
+                            <input type="text" id="customerCpf" placeholder="CPF (opcional)">
+                        </div>
+                        
+                        <button class="btn-primary btn-full" id="btnFinalizarPedido">
+                            Finalizar Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Painel de Pedidos -->
+        <section id="page-painel" class="page">
+            <div class="page-header">
+                <h1>Painel de Pedidos</h1>
+                <p>Acompanhe o status dos pedidos</p>
+            </div>
+            
+            <div class="painel-grid">
+                <div class="painel-column">
+                    <div class="column-header pendente">
+                        <span class="status-icon">⏳</span>
+                        <span>Pendente</span>
+                    </div>
+                    <div class="column-content" id="pedidosPendente"></div>
+                </div>
+                
+                <div class="painel-column">
+                    <div class="column-header confirmado">
+                        <span class="status-icon">✅</span>
+                        <span>Confirmado</span>
+                    </div>
+                    <div class="column-content" id="pedidosConfirmado"></div>
+                </div>
+                
+                <div class="painel-column">
+                    <div class="column-header preparacao">
+                        <span class="status-icon">👨‍🍳</span>
+                        <span>Em Preparação</span>
+                    </div>
+                    <div class="column-content" id="pedidosEmPreparacao"></div>
+                </div>
+                
+                <div class="painel-column">
+                    <div class="column-header pronto">
+                        <span class="status-icon">🔔</span>
+                        <span>Pronto</span>
+                    </div>
+                    <div class="column-content" id="pedidosPronto"></div>
+                </div>
+                
+                <div class="painel-column">
+                    <div class="column-header finalizado">
+                        <span class="status-icon">🎉</span>
+                        <span>Finalizado</span>
+                    </div>
+                    <div class="column-content" id="pedidosFinalizado"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Admin -->
+        <section id="page-admin" class="page">
+            <div class="page-header">
+                <h1>Painel Administrativo</h1>
+                <p>Gerencie produtos, categorias e mais</p>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-admin="categorias">Categorias</button>
+                <button class="admin-tab" data-admin="produtos">Produtos</button>
+                <button class="admin-tab" data-admin="lanches">Lanches</button>
+                <button class="admin-tab" data-admin="clientes">Clientes</button>
+            </div>
+            
+            <!-- Admin: Categorias -->
+            <div id="admin-categorias" class="admin-section active">
+                <div class="admin-form-card">
+                    <h3>Nova Categoria</h3>
+                    <form id="formCategoria">
+                        <input type="text" id="categoriaNome" placeholder="Nome da categoria" required>
+                        <button type="submit" class="btn-primary">Adicionar</button>
+                    </form>
+                </div>
+                <div class="admin-list" id="listaCategorias"></div>
+            </div>
+            
+            <!-- Admin: Produtos -->
+            <div id="admin-produtos" class="admin-section">
+                <div class="admin-form-card">
+                    <h3>Novo Produto</h3>
+                    <form id="formProduto">
+                        <input type="text" id="produtoNome" placeholder="Nome do produto" required>
+                        <input type="text" id="produtoDescricao" placeholder="Descrição">
+                        <input type="number" id="produtoPreco" placeholder="Preço" step="0.01" required>
+                        <select id="produtoCategoria" required>
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Adicionar</button>
+                    </form>
+                </div>
+                <div class="admin-list" id="listaProdutos"></div>
+            </div>
+            
+            <!-- Admin: Lanches -->
+            <div id="admin-lanches" class="admin-section">
+                <div class="admin-form-card">
+                    <h3>Novo Lanche</h3>
+                    <form id="formLanche">
+                        <input type="text" id="lancheNome" placeholder="Nome do lanche" required>
+                        <input type="number" id="lanchePreco" placeholder="Preço" step="0.01" required>
+                        <button type="submit" class="btn-primary">Adicionar</button>
+                    </form>
+                </div>
+                <div class="admin-list" id="listaLanches"></div>
+            </div>
+            
+            <!-- Admin: Clientes -->
+            <div id="admin-clientes" class="admin-section">
+                <div class="admin-form-card">
+                    <h3>Buscar Cliente</h3>
+                    <form id="formBuscarCliente">
+                        <input type="text" id="buscarCpf" placeholder="Buscar por CPF">
+                        <button type="submit" class="btn-primary">Buscar</button>
+                    </form>
+                </div>
+                <div class="admin-list" id="listaClientes"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
